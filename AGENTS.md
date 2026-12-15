@@ -31,5 +31,6 @@ Paseo plugin: one composer pill per agent for the PRs related to its workspace (
 ## Commands
 
 - `npm run typecheck`, `npm test`.
+- Before changing CI (workflows, runners, shards, triggers), read [dev-costs](docs/dev-costs.md); a change adding recurring CI cost states its weekly cost and basis in the PR body.
 - After edits: `paseo plugin reload paseo-prs`, then `paseo plugin ls` must say `running`; logs via `paseo plugin logs paseo-prs`. Never restart the daemon.
 - UI check without the daemon password: run a sandbox daemon (`paseo daemon run --home /tmp/x`, `config.json` with `pluginsEnabled: true` and `daemon.cors.allowedOrigins: ["http://127.0.0.1:6767"]`), install the plugin with `--home`, then direct-connect the web app at `http://127.0.0.1:6767` to it.
