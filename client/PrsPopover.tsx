@@ -39,7 +39,7 @@ export function makePopover(store: PrsStore): ComponentType<PluginButtonContentP
     const styles = useMemo(() => makeStyles(props.theme, props.layout.compact), [props.theme, props.layout.compact]);
     const [note, setNote] = useState<{ text: string; danger: boolean } | null>(null);
     const [forking, setForking] = useState<string | null>(null);
-    if (!agentId || !view) return <Text style={styles.muted}>No pull requests here.</Text>;
+    if (!agentId || !view) return <View style={styles.popover}><Text style={styles.muted}>No pull requests here.</Text></View>;
     const openReview = inboxReview(props);
 
     const act = (task: () => Promise<unknown>) => {

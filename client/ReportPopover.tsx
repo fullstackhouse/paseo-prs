@@ -32,7 +32,7 @@ export function makeReportPopover(store: ReportStore): ComponentType<PluginButto
     const [archive, setArchive] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
-    if (!agentId || !view) return <Text style={styles.muted}>This agent is not a fork of a main chat.</Text>;
+    if (!agentId || !view) return <View style={styles.popover}><Text style={styles.muted}>This agent is not a fork of a main chat.</Text></View>;
 
     const button = reportButton(view.report, view.running);
     const submit = async () => {
