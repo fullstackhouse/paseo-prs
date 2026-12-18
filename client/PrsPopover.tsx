@@ -39,7 +39,7 @@ export function makePopover(store: PrsStore): ComponentType<PluginButtonContentP
     const styles = useMemo(() => makeStyles(props.theme, props.layout.compact), [props.theme, props.layout.compact]);
     const [note, setNote] = useState<{ text: string; danger: boolean } | null>(null);
     const [forking, setForking] = useState<string | null>(null);
-    if (!agentId || !view) return <Text style={styles.muted}>No pull requests here.</Text>;
+    if (!agentId || !view) return <View style={styles.popover}><Text style={styles.muted}>No pull requests here.</Text></View>;
     const openReview = inboxReview(props);
 
     const act = (task: () => Promise<unknown>) => {
@@ -232,8 +232,9 @@ export function Button(props: { styles: Styles; label: string; onPress(): void; 
 export function makeStyles(theme: PluginTheme, compact: boolean) {
   const { colors } = theme;
   return {
-    // The host popover pads, scrolls and caps its size; sizing it here again clips it.
-    popover: { gap: 6, minWidth: compact ? undefined : 340 },
+    // The host caps the popover's size but no longer pads it (Paseo hands plugins a raw canvas), so
+    // the padding is ours; sizing it here again clips it.
+    popover: { gap: 6, padding: 12, minWidth: compact ? undefined : 340 },
     row: { flexDirection: "row" as const, alignItems: "center" as const, gap: 6 },
     main: { flex: 1, flexDirection: "row" as const, alignItems: "center" as const, gap: 8, paddingVertical: compact ? 8 : 4 },
     number: { color: colors.foregroundMuted, fontSize: 12, fontVariant: ["tabular-nums" as const] },
